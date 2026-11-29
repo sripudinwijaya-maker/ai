@@ -22,7 +22,7 @@ Aplikasi Vercel untuk menjalankan satu prompt yang sama pada beberapa Hyperbrows
 - Browser Use default UI `gemini-2.0-flash`; Hyperbrowser dapat memetakan alias model sesuai endpoint.
 - Untuk agent lain, isi model ID yang memang didukung agent tersebut. Tidak semua model dapat dipakai pada semua agent.
 - Agent list dan parameter berdasarkan dokumentasi Hyperbrowser; beberapa provider/agent mungkin tidak tersedia pada semua akun/plan.
-- 50 API key adalah batas UI, bukan jaminan 50 concurrency. Credits, concurrency, rate limits, dan model charges tetap mengikuti plan/provider.
+- 100 API key adalah batas UI, bukan jaminan 100 concurrency efektif. Credits, concurrency, rate limits, dan model charges tetap mengikuti plan/provider.
 - Vercel serverless duration/usage limits juga berlaku. Long-running jobs are polled client-side; no single HTTP request waits for the entire task.
 
 ## Security

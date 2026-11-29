@@ -6,9 +6,9 @@ function renderKeys(){
   $("apiBadge").textContent=`(${apiKeys.length})`;
 }
 
-$("add").onclick=()=>{const key=$("apiKey").value.trim();if(!key)return alert("Isi API Key dulu.");if(apiKeys.length>=50)return alert("Maksimal 50 API key.");apiKeys.push({name:$("apiName").value.trim()||`Akun API ${apiKeys.length+1}`,key,selected:true});$("apiName").value="";$("apiKey").value="";renderKeys();};
+$("add").onclick=()=>{const key=$("apiKey").value.trim();if(!key)return alert("Isi API Key dulu.");if(apiKeys.length>=100)return alert("Maksimal 100 API key.");apiKeys.push({name:$("apiName").value.trim()||`Akun API ${apiKeys.length+1}`,key,selected:true});$("apiName").value="";$("apiKey").value="";renderKeys();};
 $("clear").onclick=()=>{if(isRunning)return alert("Tunggu task selesai dulu.");apiKeys=[];renderKeys();};
-$("file").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;const lines=(await f.text()).split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith("#"));for(const key of lines){if(apiKeys.length>=50)break;apiKeys.push({name:`Imported ${apiKeys.length+1}`,key,selected:true});}renderKeys();e.target.value="";};
+$("file").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;const lines=(await f.text()).split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith("#"));for(const key of lines){if(apiKeys.length>=100)break;apiKeys.push({name:`Imported ${apiKeys.length+1}`,key,selected:true});}renderKeys();e.target.value="";};
 $("agent").onchange=()=>{const isCua=$("agent").value==="cua";$("reason").disabled=!isCua;if(isCua){$("model").value="gpt-6-astra";}else if($("agent").value==="browserUse"){$("model").value="gemini-2.0-flash";}else{$("model").value="custom";$("customModel").classList.remove("hide");}};
 $("model").onchange=()=>{$("customModel").classList.toggle("hide",$("model").value!=="custom");};
 function getModel(){return $("model").value==="custom"?$("customModel").value.trim():$("model").value;}
